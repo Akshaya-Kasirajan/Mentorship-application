@@ -1,0 +1,67 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <form [formGroup]="mentorshipForm" (ngSubmit)="onSubmit()" class="form" novalidate>
+    <!-- Personal Information -->
+    <div class="grid">
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" formControlName="fullName" />
+        <div class="error" *ngIf="f.fullName.touched && f.fullName.invalid">Full name is required.</div>
+      </div>
+
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" formControlName="email" />
+        <div class="error" *ngIf="f.email.touched && f.email.invalid">Valid email is required.</div>
+      </div>
+    </div>
+
+    <!-- Academic Background -->
+    <div class="grid">
+      <div class="field">
+        <label>Graduation Year</label>
+        <input type="number" formControlName="gradYear" />
+      </div>
+      <div class="field">
+        <label>Major / Degree</label>
+        <input type="text" formControlName="degree" />
+      </div>
+    </div>
+
+    <!-- Professional Details -->
+    <div class="field">
+      <label>Current Job Title</label>
+      <input type="text" formControlName="jobTitle" />
+    </div>
+
+    <div class="field">
+      <label>Industry</label>
+      <select formControlName="industry">
+        <option value="">Select Industry</option>
+        <option value="tech">Technology</option>
+        <option value="finance">Finance</option>
+        <option value="healthcare">Healthcare</option>
+        <option value="education">Education</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <!-- Mentorship Topics -->
+    <div class="field">
+      <label>Areas of Expertise (Mentorship Topics)</label>
+      <textarea formControlName="expertise" rows="4" placeholder="e.g., Software Engineering, Career Pivot, Interview Prep"></textarea>
+      <div class="error" *ngIf="f.expertise.touched && f.expertise.invalid">Please provide at least 20 characters.</div>
+    </div>
+
+    <!-- Agreement -->
+    <div class="field checkbox">
+      <input type="checkbox" formControlName="agreement" id="agreement" />
+      <label for="agreement">I agree to the Alumni Mentorship Guidelines</label>
+    </div>
+
+    <button type="submit" class="btn" [disabled]="mentorshipForm.invalid">Register as a Mentor</button>
+  </form>
+
+  <div *ngIf="submitted" class="status">Thank you for registering! Your application is being reviewed.</div>
+</div>
